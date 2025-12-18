@@ -24,3 +24,4 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 
 add_subdirectory(day01)
+add_subdirectory(day02)
