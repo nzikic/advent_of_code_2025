@@ -1,0 +1,48 @@
+#!/usr/bin/env sh
+
+set -ex
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ -z "$1" ]; then
+    echo "Usage: $0 <day_name>" >&2
+    echo "Example: $0 day01" >&2
+    exit 1
+fi
+
+DAY="$1"
+case "$DAY" in
+    day[0-9][0-9])
+        ;;
+    *)
+        echo "Error: target day is not valid format. Provide e.g. day03 or day12"
+        exit 1;
+        ;;
+esac
+
+
+INSTALL_DIR="$(realpath "$SCRIPT_DIR/out/install")"
+
+TARGET_DAY_PATH_INSECURE="$INSTALL_DIR/$DAY"
+TARGET_DAY_PATH="$(realpath "$TARGET_DAY_PATH_INSECURE")"
+
+if [ ! -d "$TARGET_DAY_PATH" ]; then
+    echo "Error: Target day path '$TARGET_DAY_PATH' does not exist as a directory" >&2
+    exit 1
+fi
+
+case "$TARGET_DAY_PATH" in
+    "$INSTALL_DIR"*)
+        ;;
+    *)
+        echo "Error: Target path '$TARGET_DAY_PATH' is outside install directory" >&2
+        exit 1
+        ;;
+esac
+
+# very insecure
+# no input validation
+# code injection
+# directory traversal
+# arbitrary command execution
+# do not automate this script in any way
+
+exec $TARGET_DAY_PATH/$DAY <$TARGET_DAY_PATH/input

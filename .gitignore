@@ -1,15 +1,17 @@
-CMakeLists.txt.user
+.cache/
 CMakeCache.txt
 CMakeFiles
+CMakeLists.txt.user
 CMakeScripts
-Testing
-Makefile
-cmake_install.cmake
-install_manifest.txt
-compile_commands.json
-CTestTestfile.cmake
-_deps
 CMakeUserPresets.json
+CTestTestfile.cmake
+Makefile
+Testing
+_deps
+cmake_install.cmake
+compile_commands.json
+install_manifest.txt
+out/
 
 # CLion
 #  JetBrains specific template is maintained in a separate JetBrains.gitignore that can
